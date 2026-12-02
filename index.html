@@ -82,11 +82,10 @@ button{font:inherit}
 .add button{min-height:44px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
 .note{margin:12px 0 0;font-size:.82rem;color:var(--mute)}
 
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.proj a{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:20px 22px;color:var(--ink);text-decoration:none;min-height:44px}
-.proj a:hover{background:var(--acc-soft)}
-.proj h3{font-size:1.1rem;margin-bottom:6px}
-.proj p{margin:0;color:var(--mute);font-size:.92rem}
+.projects{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+.plink:hover{background:var(--acc-soft)}
+.plink span.arr{color:var(--acc);font-weight:700}
 .contact{background:var(--ink);color:var(--bg);border-radius:6px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .contact h2{margin:0 0 4px;color:var(--bg)}
 .contact p{margin:0;opacity:.85}
@@ -154,12 +153,9 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:32px}
 
 <section aria-labelledby="h-proj">
   <h2 id="h-proj">내 프로젝트</h2>
-  <div class="proj">
-    <a href="today-exercise_3905d2.html" target="_blank" rel="noopener">
-      <h3>오늘의 운동</h3>
-      <p>오늘 할 운동을 추가하고 관리하는 리스트예요.</p>
-    </a>
-  </div>
+  <ul class="projects">
+    <li><a class="plink" href="today-exercise.html" target="_blank" rel="noopener noreferrer">오늘의 운동 리스트<span class="arr" aria-hidden="true">↗</span></a></li>
+  </ul>
 </section>
 
 <section aria-labelledby="h-con">
