@@ -1,233 +1,1352 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f7a6b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="최은솔">
-<title>최은솔 | 개인 홈페이지</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#e9eef1;--card:#fbfcfc;--ink:#14232e;--mute:#566772;--line:#c9d3d9;--acc:#1f7a6b;--acc-soft:#d3ebe6;--amb:#b97a10;--amb-soft:#f6e6c6;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--card:#17262f;--ink:#e6eef2;--mute:#9fb2bd;--line:#2c4150;--acc:#5cc4b0;--acc-soft:#1d4a44;--amb:#e5b256;--amb-soft:#4a3a17;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a21;--card:#17262f;--ink:#e6eef2;--mute:#9fb2bd;--line:#2c4150;--acc:#5cc4b0;--acc-soft:#1d4a44;--amb:#e5b256;--amb-soft:#4a3a17;color-scheme:dark}
-*{box-sizing:border-box}
-button,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:16px}
-main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
-h1,h2,h3{font-family:"Noto Serif KR",Georgia,"Batang",serif;margin:0;line-height:1.3}
-h2{font-size:1.4rem;margin-bottom:16px}
-section{margin-top:56px}
-a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>디지털 이름 도장 & 서명(싸인) 생성기</title>
+  <!-- Google Fonts: 상업적/공문서 사용 가능한 오픈 라이선스(OFL) 무료 한글 웹폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dokdo&family=East+Sea+Dokdo&family=Gowun+Batang:wght@700&family=Gugi&family=Hahmlet:wght@700&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@700;800&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@700;900&family=Song+Myung&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d92626;
+      --primary-dark: #b31d1d;
+      --accent: #1d4ed8;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
 
-.catalog{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:36px 32px 52px;position:relative;
-background-image:repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px);background-position:0 70px;box-shadow:0 1px 0 var(--line)}
-.catalog::before{content:"";position:absolute;bottom:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
-.callno{font-size:.9rem;color:var(--mute);margin:0 0 14px;display:flex;gap:18px;flex-wrap:wrap}
-.catalog h1{font-size:clamp(2.4rem,8vw,3.8rem);letter-spacing:.04em;margin-bottom:10px}
-.catalog p.intro{margin:0;font-size:1.1rem;max-width:34em;background:var(--card);padding:2px 0}
-.tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
-.tag{padding:4px 14px;border-radius:99px;font-size:.9rem;font-weight:500;background:var(--acc-soft);color:var(--ink)}
-.tag.m{background:var(--amb-soft)}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
-.box.film{border-top:4px solid var(--amb)}
-.box.lib{border-top:4px solid var(--acc)}
-.box h3{font-size:1.1rem;margin-bottom:10px}
-.box ul{margin:0;padding-left:1.1em}
-.box li{margin:2px 0}
-.soon{color:var(--mute);font-size:.92rem;margin:10px 0 0}
-.box ul.subj{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
-.subj li{padding:2px 12px;border:1px solid var(--line);border-radius:99px;font-size:.92rem;margin:0}
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
-.stat b{display:block;font-size:.9rem;color:var(--mute);font-weight:500}
-.stat span{font-family:"Noto Serif KR",serif;font-size:1.15rem;font-weight:700}
-.study{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
-.cal,.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.calhead strong{font-family:"Noto Serif KR",serif;font-size:1.1rem}
-button{font:inherit}
-.calhead button,.ghost{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:.9rem}
-.calhead button:hover,.ghost:hover{background:var(--acc-soft)}
-.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.week div{text-align:center;font-size:.8rem;color:var(--mute)}
-.day{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:.9rem;cursor:pointer;padding:0}
-.day.empty{border:0;background:none;cursor:default}
-.day.done{background:var(--acc);border-color:var(--acc);color:#fff}
-.day.today{outline:2px solid var(--amb);outline-offset:-2px;font-weight:700}
-.day.sel{box-shadow:0 0 0 3px var(--ink)}
-.legend{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.82rem;color:var(--mute);flex-wrap:wrap}
-.legend i{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block}
-.legend i.d{background:var(--acc);border-color:var(--acc)}
-.legend i.t{border:2px solid var(--amb)}
-.panel h3{font-size:1.05rem;margin-bottom:10px}
-.log{list-style:none;margin:0 0 12px;padding:0}
-.log li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
-.log li:last-child{border-bottom:0}
-.log .s{flex:none;padding:0 10px;border-radius:99px;background:var(--acc-soft);font-size:.85rem;font-weight:500;margin-top:2px}
-.log .t{flex:1;word-break:break-word}
-.log .x{flex:none;border:0;background:none;color:var(--mute);cursor:pointer;min-width:36px;min-height:36px;font-size:1rem}
-.empty-msg{color:var(--mute);margin:0 0 12px}
-.add{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
-.add select,.add input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px 10px;font:inherit}
-.add button{min-height:44px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
-.note{margin:12px 0 0;font-size:.82rem;color:var(--mute)}
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 48px;
+    }
 
-.projects{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
-.plink:hover{background:var(--acc-soft)}
-.plink span.arr{color:var(--acc);font-weight:700}
-.contact{background:var(--ink);color:var(--bg);border-radius:6px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.contact h2{margin:0 0 4px;color:var(--bg)}
-.contact p{margin:0;opacity:.85}
-.contact a{color:var(--ink);background:var(--bg);padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:700;word-break:break-all}
-footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:32px}
-@media (max-width:720px){.study{grid-template-columns:1fr}.catalog{padding:28px 20px 48px}.stat span{font-size:.95rem}}
-</style>
+    header {
+      text-align: center;
+      padding: 16px 8px 20px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 상단 메인 탭 */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .main-tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      header h1 {
+        font-size: 1.75rem;
+      }
+      .tab-panel.active {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    /* 미리보기 체커보드 배경 (투명 표시) */
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      border-radius: 12px;
+      border: 1.5px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 서명 직접 그리기 패드 */
+    #signDrawCanvas {
+      width: 100%;
+      height: 240px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label.section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+
+    label.section-label span.val-tag {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.82rem;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 버튼 그룹 (외곽선 모양, 서명 모드 등) */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .chip-btn {
+      padding: 9px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .chip-btn.active {
+      border-color: var(--primary);
+      background: #fef2f2;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .chip-btn.blue.active {
+      border-color: var(--accent);
+      background: #eff6ff;
+      color: var(--accent);
+    }
+
+    /* 폰트 선택 카드 리스트 */
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .font-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .font-item.active {
+      border-color: var(--primary);
+      background: #fef2f2;
+    }
+
+    .font-item.blue.active {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .font-item .font-sample {
+      font-size: 1.15rem;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .font-item .font-name {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: sans-serif;
+    }
+
+    /* 색상 스와치 */
+    .color-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch.active {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2.5px #0f172a;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 액션 버튼 */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-blue {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background: #1e40af;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .mini-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    .mini-btn {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #f8fafc;
+    }
+
+    /* 파일 업로드 박스 */
+    .upload-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .upload-box p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .license-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
-<main>
-<header class="catalog">
-  <p class="callno"><span>문헌정보교육과</span><span>24학번</span><span>예비교사</span></p>
-  <h1>최은솔</h1>
-  <p class="intro">안녕하세요 문헌정보교육과 24학번 최은솔입니다. 저의 관심사와 활동, 그리고 공부 현황을 공유하고 싶은 예비교사입니다.</p>
-  <div class="tags"><span class="tag m">드라마 &amp; 영화</span><span class="tag">도서관</span></div>
-</header>
+  <div class="container">
+    <header>
+      <h1>디지털 이름 도장 &amp; 서명 생성기</h1>
+      <p>공문서·학급 서류용 투명 배경 PNG 도장 및 자필 서명 즉시 제작</p>
+    </header>
 
-<section aria-labelledby="h-act">
-  <h2 id="h-act">주요 활동</h2>
-  <div class="grid">
-    <article class="box film">
-      <h3>드라마 &amp; 영화</h3>
-      <ul><li>명장면 및 명대사</li><li>소개 및 후기</li></ul>
-      <p class="soon">기록을 차근차근 채워 가는 중이에요.</p>
-    </article>
-    <article class="box lib">
-      <h3>문헌정보교육과 공부 현황 공유</h3>
-      <ul class="subj" id="subjList"></ul>
-      <p class="soon">아래 달력에서 공부한 날을 확인하고, 날짜를 누르면 그날의 공부 내용을 볼 수 있어요.</p>
-    </article>
-  </div>
-</section>
-
-<section aria-labelledby="h-study">
-  <h2 id="h-study">공부 현황</h2>
-  <div class="stats">
-    <div class="stat"><b>오늘</b><span id="sDay"></span></div>
-    <div class="stat"><b>이번 주</b><span id="sWeek"></span></div>
-    <div class="stat"><b>이번 달</b><span id="sMonth"></span></div>
-  </div>
-  <div class="study">
-    <div class="cal">
-      <div class="calhead">
-        <button id="prev" aria-label="이전 달">&lt;</button>
-        <strong id="ym"></strong>
-        <button id="next" aria-label="다음 달">&gt;</button>
-      </div>
-      <div class="week"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
-      <div class="days" id="days"></div>
-      <div class="legend"><i class="d"></i>공부한 날<i class="t" style="margin-left:10px"></i>오늘</div>
+    <!-- 상단 탭 전환 -->
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab-btn active" data-tab="stamp" role="tab" aria-selected="true">🔴 이름 도장 만들기</button>
+      <button class="main-tab-btn" data-tab="sign" role="tab" aria-selected="false">✒️ 서명(싸인) 만들기</button>
     </div>
-    <div class="panel">
-      <h3 id="selTitle"></h3>
-      <div id="log"></div>
-      <div class="add">
-        <select id="subjSel" aria-label="과목"></select>
-        <input id="what" type="text" maxlength="80" placeholder="어떤 공부를 했나요?" aria-label="공부 내용">
-        <button id="addBtn">기록 추가</button>
+
+    <!-- ==================== 1. 이름 도장 패널 ==================== -->
+    <section id="panel-stamp" class="tab-panel active">
+      <!-- 미리보기 영역 -->
+      <div class="card">
+        <div class="preview-stage">
+          <span class="preview-badge">투명 배경 PNG 미리보기</span>
+          <canvas id="stampCanvas" width="320" height="320"></canvas>
+        </div>
+        <div class="action-row">
+          <button id="downloadStampBtn" class="btn btn-primary">⬇️ 투명 PNG 저장</button>
+          <button id="copyStampBtn" class="btn btn-secondary">📋 이미지 복사</button>
+        </div>
+        <div class="license-note">
+          💡 <strong>활용 팁:</strong> 저장된 PNG 파일을 한글(HWP)·워드·PDF 서명란에 삽입 후 <em>‘글자처럼 취급 해제 → 글 앞으로’</em> 설정하면 도장 배경이 투명하게 겹쳐집니다.
+        </div>
       </div>
-      <button class="ghost" id="goToday" style="margin-top:12px">오늘로 이동</button>
-      <p class="note">기록은 이 브라우저에만 저장돼요.</p>
-    </div>
+
+      <!-- 도장 설정 컨트롤 -->
+      <div class="card">
+        <div class="form-group">
+          <label class="section-label" for="stampNameInput">
+            <span>새길 이름 (최대 4글자)</span>
+            <span class="val-tag" id="stampPreviewTextTag">홍길동인 (4자)</span>
+          </label>
+          <input type="text" id="stampNameInput" value="홍길동" maxlength="4" placeholder="예: 홍길동" />
+          <label class="checkbox-row">
+            <input type="checkbox" id="appendInCheckbox" checked />
+            <span>이름 뒤에 <strong>‘인’</strong> 자 자동 붙이기 (3글자 이름 → 4글자 직인 배열)</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="section-label">도장 외곽선 모양</label>
+          <div class="chip-grid" id="stampShapeGroup">
+            <button type="button" class="chip-btn active" data-shape="square">사각형 (직인)</button>
+            <button type="button" class="chip-btn" data-shape="circle">원형 (인감)</button>
+            <button type="button" class="chip-btn" data-shape="oval">타원형 (막도장)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="section-label">무료 한글 서체 선택 (저작권 프리 OFL)</label>
+          <div class="font-grid" id="stampFontGrid"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="section-label">인주 색상</label>
+          <div class="color-row" id="stampColorRow">
+            <button type="button" class="swatch active" data-color="#d92626" style="background:#d92626" title="표준 인주 빨강"></button>
+            <button type="button" class="swatch" data-color="#b91c1c" style="background:#b91c1c" title="진한 주홍"></button>
+            <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48" title="선명한 다홍"></button>
+            <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a" title="청색 스탬프"></button>
+            <button type="button" class="swatch" data-color="#111827" style="background:#111827" title="검정 스탬프"></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="section-label">
+            <span>테두리 두께</span>
+            <span class="val-tag" id="borderWidthVal">8px</span>
+          </label>
+          <input type="range" id="borderWidthRange" min="4" max="16" value="8" />
+        </div>
+
+        <div class="form-group">
+          <label class="section-label">
+            <span>글자 크기</span>
+            <span class="val-tag" id="fontSizeVal">100%</span>
+          </label>
+          <input type="range" id="fontSizeRange" min="75" max="115" value="100" />
+        </div>
+
+        <div class="form-group">
+          <label class="section-label">
+            <span>실제 인주 질감 (빈티지 번짐 효과)</span>
+            <span class="val-tag" id="textureVal">약하게</span>
+          </label>
+          <input type="range" id="textureRange" min="0" max="100" value="25" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 서명(싸인) 패널 ==================== -->
+    <section id="panel-sign" class="tab-panel">
+      <!-- 서명 미리보기 / 그리기 스테이지 -->
+      <div class="card">
+        <div class="preview-stage" id="signStage">
+          <span class="preview-badge" id="signStageBadge">여기에 직접 서명하세요</span>
+          <canvas id="signDrawCanvas" width="600" height="280"></canvas>
+          <canvas id="signAutoCanvas" width="600" height="280" style="display:none;"></canvas>
+          <canvas id="signUploadCanvas" width="600" height="280" style="display:none;"></canvas>
+        </div>
+
+        <div class="mini-toolbar" id="drawToolbar">
+          <button type="button" class="mini-btn" id="undoSignBtn">↩️ 한 획 되돌리기</button>
+          <button type="button" class="mini-btn" id="clearSignBtn">🗑️ 전체 지우기</button>
+        </div>
+
+        <div class="action-row">
+          <button id="downloadSignBtn" class="btn btn-blue">⬇️ 여백 자동제거 PNG 저장</button>
+          <button id="copySignBtn" class="btn btn-secondary">📋 이미지 복사</button>
+        </div>
+        <div class="license-note">
+          ✨ <strong>여백 자동 자르기 적용:</strong> 저장 시 투명 여백이 자동으로 잘려 서류 서명란에 크기를 맞추기 쉽습니다.
+        </div>
+      </div>
+
+      <!-- 서명 설정 컨트롤 -->
+      <div class="card">
+        <div class="form-group">
+          <label class="section-label">서명 입력 방식 선택</label>
+          <div class="chip-grid" id="signModeGroup">
+            <button type="button" class="chip-btn blue active" data-mode="draw">✍️ 직접 그리기</button>
+            <button type="button" class="chip-btn blue" data-mode="text">⌨️ 필기체 변환</button>
+            <button type="button" class="chip-btn blue" data-mode="upload">📷 내 서명 넣기</button>
+          </div>
+        </div>
+
+        <!-- 모드 A: 직접 그리기 옵션 -->
+        <div id="signControls-draw">
+          <div class="form-group">
+            <label class="section-label">
+              <span>펜 굵기 (속도 감응 필압 적용)</span>
+              <span class="val-tag" id="penWidthVal" style="color:var(--accent)">4.5px</span>
+            </label>
+            <input type="range" id="penWidthRange" min="2" max="10" step="0.5" value="4.5" style="accent-color:var(--accent)" />
+          </div>
+          <div class="form-group">
+            <label class="section-label">잉크 색상</label>
+            <div class="color-row" id="drawColorRow">
+              <button type="button" class="swatch active" data-color="#111827" style="background:#111827" title="리얼 블랙"></button>
+              <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" title="로열 블루"></button>
+              <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a" title="만년필 네이비"></button>
+              <button type="button" class="swatch" data-color="#d92626" style="background:#d92626" title="레드"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 모드 B: 필기체 자동 변환 옵션 -->
+        <div id="signControls-text" style="display:none;">
+          <div class="form-group">
+            <label class="section-label" for="signTextInput">서명할 이름 입력</label>
+            <input type="text" id="signTextInput" value="홍길동" maxlength="12" placeholder="한글 또는 영문 이름 입력" />
+          </div>
+          <div class="form-group">
+            <label class="section-label">필기체 서체 선택</label>
+            <div class="font-grid" id="signFontGrid"></div>
+          </div>
+          <div class="form-group">
+            <label class="section-label">
+              <span>필기 기울기 각도</span>
+              <span class="val-tag" id="slantVal" style="color:var(--accent)">-8°</span>
+            </label>
+            <input type="range" id="slantRange" min="-20" max="10" value="-8" style="accent-color:var(--accent)" />
+          </div>
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="signUnderlineCheckbox" checked style="accent-color:var(--accent)" />
+              <span>하단 필기체 장식 밑줄 추가</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="section-label">잉크 색상</label>
+            <div class="color-row" id="textSignColorRow">
+              <button type="button" class="swatch active" data-color="#111827" style="background:#111827"></button>
+              <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8"></button>
+              <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a"></button>
+              <button type="button" class="swatch" data-color="#d92626" style="background:#d92626"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 모드 C: 내 서명 사진 업로드 (배경 자동 투명화) -->
+        <div id="signControls-upload" style="display:none;">
+          <div class="form-group">
+            <label class="section-label">서명 사진 / 스캔 이미지 불러오기</label>
+            <div class="upload-box" id="uploadDropZone">
+              <strong>📁 터치하여 서명 이미지 선택</strong>
+              <p>흰 종이에 사인한 사진이나 스캔본을 올리면 배경이 자동 투명화됩니다.</p>
+              <input type="file" id="signFileInput" accept="image/*" style="display:none;" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="section-label">
+              <span>배경 투명화 민감도 (흰 종이 제거)</span>
+              <span class="val-tag" id="thresholdVal" style="color:var(--accent)">190</span>
+            </label>
+            <input type="range" id="thresholdRange" min="100" max="245" value="190" style="accent-color:var(--accent)" />
+          </div>
+          <div class="form-group">
+            <label class="section-label">잉크 색상 통일 보정</label>
+            <div class="color-row" id="uploadColorRow">
+              <button type="button" class="swatch active" data-color="original" style="background:conic-gradient(#111,#1d4ed8,#d92626,#111)" title="원본 잉크색 유지"></button>
+              <button type="button" class="swatch" data-color="#111827" style="background:#111827" title="검정으로 선명하게"></button>
+              <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" title="파랑으로 선명하게"></button>
+              <button type="button" class="swatch" data-color="#d92626" style="background:#d92626" title="빨강으로 선명하게"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-</section>
 
-<section aria-labelledby="h-proj">
-  <h2 id="h-proj">내 프로젝트</h2>
-  <ul class="projects">
-    <li><a class="plink" href="today-exercise.html" target="_blank" rel="noopener noreferrer">오늘의 운동 리스트<span class="arr" aria-hidden="true">↗</span></a></li>
-  </ul>
-</section>
+  <div class="toast" id="toast">알림 메시지</div>
 
-<section aria-labelledby="h-con">
-  <div class="contact">
-    <div><h2 id="h-con">연락처</h2><p>궁금한 점이 있다면 메일로 편하게 연락 주세요.</p></div>
-    <a href="mailto:choi_es749@naver.com">choi_es749@naver.com</a>
-  </div>
-</section>
-<footer>© 2026 최은솔</footer>
-</main>
+  <script>
+    // ==================== 공통 토스트 알림 ====================
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
 
-<script>
-(function(){
-var SUBJ=["독서교육","목록","분류","정보검색","정보매체와교수법","디지털도서관","학교도서관경영","정보서비스"];
-var KEY="eunsol-study-v2",data={};
-try{data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){data={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-function ds(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function has(k){return !!(data[k]&&data[k].length)}
-function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
-var now=new Date(),todayKey=ds(now),sel=todayKey,view=new Date(now.getFullYear(),now.getMonth(),1);
-var $=function(i){return document.getElementById(i)};
+    // ==================== 무료 한글 서체 목록 (OFL) ====================
+    const FREE_FONTS = [
+      { id: "Nanum Myeongjo", label: "나눔명조 (정통직인)", weight: "800" },
+      { id: "Song Myung", label: "송명체 (단아한명조)", weight: "400" },
+      { id: "Noto Serif KR", label: "본명조 (공문서표준)", weight: "900" },
+      { id: "Gowun Batang", label: "고운바탕 (부드러운)", weight: "700" },
+      { id: "Hahmlet", label: "함렛체 (모던세리프)", weight: "700" },
+      { id: "Gugi", label: "구기체 (전각도장풍)", weight: "400" },
+      { id: "Dokdo", label: "독도체 (힘찬붓글씨)", weight: "400" },
+      { id: "East Sea Dokdo", label: "동해독도체 (필기붓)", weight: "400" },
+      { id: "Nanum Brush Script", label: "나눔손글씨 붓", weight: "400" },
+      { id: "Nanum Pen Script", label: "나눔손글씨 펜", weight: "400" }
+    ];
 
-$("subjList").innerHTML=SUBJ.map(function(s){return "<li>"+s+"</li>"}).join("");
-$("subjSel").innerHTML=SUBJ.map(function(s,i){return '<option value="'+i+'">'+s+"</option>"}).join("");
+    // ==================== 1. 도장 생성기 로직 ====================
+    const stampState = {
+      name: "홍길동",
+      appendIn: true,
+      shape: "square",
+      font: "Nanum Myeongjo",
+      weight: "800",
+      color: "#d92626",
+      borderWidth: 8,
+      fontScale: 100,
+      texture: 25
+    };
 
-function stats(){
-  $("sDay").textContent=has(todayKey)?"공부했어요":"아직 기록이 없어요";
-  var ws=new Date(now);ws.setDate(now.getDate()-now.getDay());var w=0;
-  for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(ws.getDate()+i);if(has(ds(d)))w++}
-  $("sWeek").textContent=w+"일 공부";
-  var dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),m=0;
-  for(var j=1;j<=dim;j++){if(has(ds(new Date(now.getFullYear(),now.getMonth(),j))))m++}
-  $("sMonth").textContent=m+"일 공부";
-}
-function cal(){
-  $("ym").textContent=view.getFullYear()+"년 "+(view.getMonth()+1)+"월";
-  var first=new Date(view.getFullYear(),view.getMonth(),1).getDay();
-  var dim=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),h="";
-  for(var i=0;i<first;i++)h+='<div class="day empty"></div>';
-  for(var d=1;d<=dim;d++){
-    var k=ds(new Date(view.getFullYear(),view.getMonth(),d));
-    h+='<button class="day'+(has(k)?" done":"")+(k===todayKey?" today":"")+(k===sel?" sel":"")+'" data-k="'+k+'" aria-label="'+(view.getMonth()+1)+"월 "+d+"일"+(has(k)?", 공부함":"")+'">'+d+"</button>";
-  }
-  $("days").innerHTML=h;
-}
-function panel(){
-  var p=sel.split("-"),a=data[sel]||[];
-  $("selTitle").textContent=+p[1]+"월 "+(+p[2])+"일"+(sel===todayKey?" (오늘)":"");
-  $("log").innerHTML=a.length?'<ul class="log">'+a.map(function(e,i){
-    return '<li><span class="s">'+SUBJ[e.s]+'</span><span class="t">'+esc(e.t||"")+'</span><button class="x" data-i="'+i+'" aria-label="기록 삭제">✕</button></li>';
-  }).join("")+"</ul>":'<p class="empty-msg">이 날은 아직 기록이 없어요.</p>';
-}
-function all(){stats();cal();panel()}
-$("days").addEventListener("click",function(e){var b=e.target.closest(".day[data-k]");if(b){sel=b.dataset.k;cal();panel()}});
-$("log").addEventListener("click",function(e){
-  var b=e.target.closest(".x");if(!b)return;
-  data[sel].splice(+b.dataset.i,1);if(!data[sel].length)delete data[sel];
-  save();all();
-});
-function add(){
-  var t=$("what").value.trim(),a=(data[sel]||[]).slice();
-  a.push({s:+$("subjSel").value,t:t});data[sel]=a;
-  $("what").value="";save();all();
-}
-$("addBtn").onclick=add;
-$("what").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();add()}});
-$("prev").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()};
-$("next").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
-$("goToday").onclick=function(){sel=todayKey;view=new Date(now.getFullYear(),now.getMonth(),1);all()};
-all();
-})();
-</script>
+    const stampCanvas = document.getElementById("stampCanvas");
+    const stampCtx = stampCanvas.getContext("2d");
+
+    // 도장 서체 버튼 생성
+    const stampFontGrid = document.getElementById("stampFontGrid");
+    FREE_FONTS.forEach((f, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "font-item" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="font-sample" style="font-family:'${f.id}', serif; font-weight:${f.weight};">홍길동인</span><span class="font-name">${f.label}</span>`;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#stampFontGrid .font-item").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+        stampState.font = f.id;
+        stampState.weight = f.weight;
+        renderStamp();
+      });
+      stampFontGrid.appendChild(btn);
+    });
+
+    function getStampCharacters() {
+      let raw = (stampState.name || "").trim().replace(/\s+/g, "");
+      if (!raw) raw = "홍길동";
+      if (stampState.appendIn && raw.length <= 3 && !raw.endsWith("인")) {
+        raw = raw + "인";
+      }
+      return Array.from(raw).slice(0, 4);
+    }
+
+    // 결정론적 의사 난수 (인주 질감이 슬라이더 이동 시 일관되게 표현되도록)
+    function seededRandom(seed) {
+      let x = Math.sin(seed++) * 10000;
+      return x - Math.floor(x);
+    }
+
+    function renderStamp() {
+      const W = stampCanvas.width;
+      const H = stampCanvas.height;
+      stampCtx.clearRect(0, 0, W, H);
+
+      const chars = getStampCharacters();
+      document.getElementById("stampPreviewTextTag").textContent = `${chars.join("")} (${chars.length}자)`;
+
+      const cx = W / 2;
+      const cy = H / 2;
+      const pad = 24;
+      const bw = stampState.borderWidth;
+      const scale = stampState.fontScale / 100;
+
+      stampCtx.save();
+      stampCtx.strokeStyle = stampState.color;
+      stampCtx.fillStyle = stampState.color;
+      stampCtx.lineWidth = bw;
+      stampCtx.textAlign = "center";
+      stampCtx.textBaseline = "middle";
+
+      // 1) 외곽선 그리기
+      if (stampState.shape === "square") {
+        const size = W - pad * 2;
+        const r = 14;
+        const x = pad, y = pad;
+        stampCtx.beginPath();
+        stampCtx.moveTo(x + r, y);
+        stampCtx.lineTo(x + size - r, y);
+        stampCtx.quadraticCurveTo(x + size, y, x + size, y + r);
+        stampCtx.lineTo(x + size, y + size - r);
+        stampCtx.quadraticCurveTo(x + size, y + size, x + size - r, y + size);
+        stampCtx.lineTo(x + r, y + size);
+        stampCtx.quadraticCurveTo(x, y + size, x, y + size - r);
+        stampCtx.lineTo(x, y + r);
+        stampCtx.quadraticCurveTo(x, y, x + r, y);
+        stampCtx.closePath();
+        stampCtx.stroke();
+      } else if (stampState.shape === "circle") {
+        const radius = (W - pad * 2) / 2;
+        stampCtx.beginPath();
+        stampCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        stampCtx.stroke();
+      } else if (stampState.shape === "oval") {
+        const rx = (W - pad * 2) * 0.36;
+        const ry = (H - pad * 2) * 0.5;
+        stampCtx.beginPath();
+        stampCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        stampCtx.stroke();
+      }
+
+      // 2) 글자 배열 (전통 직인 배열: 4글자는 우측 상단->우측 하단->좌측 상단->좌측 하단)
+      const fontFamily = `'${stampState.font}', 'Nanum Myeongjo', serif`;
+      if (chars.length === 1) {
+        const fSize = Math.round(145 * scale);
+        stampCtx.font = `${stampState.weight} ${fSize}px ${fontFamily}`;
+        stampCtx.fillText(chars[0], cx, cy + 4);
+      } else if (chars.length === 2) {
+        const fSize = Math.round(98 * scale);
+        stampCtx.font = `${stampState.weight} ${fSize}px ${fontFamily}`;
+        stampCtx.fillText(chars[0], cx, cy - 54);
+        stampCtx.fillText(chars[1], cx, cy + 58);
+      } else if (chars.length === 3) {
+        if (stampState.shape === "oval") {
+          const fSize = Math.round(74 * scale);
+          stampCtx.font = `${stampState.weight} ${fSize}px ${fontFamily}`;
+          stampCtx.fillText(chars[0], cx, cy - 78);
+          stampCtx.fillText(chars[1], cx, cy + 2);
+          stampCtx.fillText(chars[2], cx, cy + 82);
+        } else {
+          // 3글자 삼각/우측세로 전통 배열
+          const fSize = Math.round(84 * scale);
+          stampCtx.font = `${stampState.weight} ${fSize}px ${fontFamily}`;
+          stampCtx.fillText(chars[0], cx + 48, cy - 48);
+          stampCtx.fillText(chars[1], cx + 48, cy + 52);
+          stampCtx.fillText(chars[2], cx - 48, cy + 2);
+        }
+      } else {
+        // 4글자 전통 직인 2x2 배치:
+        // [2] [0]
+        // [3] [1]
+        const fSize = stampState.shape === "oval" ? Math.round(68 * scale) : Math.round(88 * scale);
+        const offsetX = stampState.shape === "oval" ? 36 : 52;
+        const offsetY = stampState.shape === "oval" ? 52 : 52;
+        stampCtx.font = `${stampState.weight} ${fSize}px ${fontFamily}`;
+        stampCtx.fillText(chars[0], cx + offsetX, cy - offsetY + 2);
+        stampCtx.fillText(chars[1], cx + offsetX, cy + offsetY + 4);
+        stampCtx.fillText(chars[2], cx - offsetX, cy - offsetY + 2);
+        stampCtx.fillText(chars[3], cx - offsetX, cy + offsetY + 4);
+      }
+      stampCtx.restore();
+
+      // 3) 인주 번짐/빈티지 질감 (투명 픽셀로 미세하게 지워 실제 찍힌 느낌 연출)
+      if (stampState.texture > 0) {
+        const imgData = stampCtx.getImageData(0, 0, W, H);
+        const data = imgData.data;
+        const ratio = (stampState.texture / 100) * 0.24;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] > 0) {
+            const r = seededRandom(i * 0.13);
+            if (r < ratio) {
+              data[i + 3] = Math.floor(data[i + 3] * (0.25 + r));
+            }
+          }
+        }
+        stampCtx.putImageData(imgData, 0, 0);
+      }
+    }
+
+    // 도장 이벤트 바인딩
+    document.getElementById("stampNameInput").addEventListener("input", (e) => {
+      stampState.name = e.target.value;
+      renderStamp();
+    });
+    document.getElementById("appendInCheckbox").addEventListener("change", (e) => {
+      stampState.appendIn = e.target.checked;
+      renderStamp();
+    });
+    document.querySelectorAll("#stampShapeGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#stampShapeGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stampState.shape = btn.dataset.shape;
+        renderStamp();
+      });
+    });
+    document.querySelectorAll("#stampColorRow .swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll("#stampColorRow .swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        stampState.color = sw.dataset.color;
+        renderStamp();
+      });
+    });
+    document.getElementById("borderWidthRange").addEventListener("input", (e) => {
+      stampState.borderWidth = Number(e.target.value);
+      document.getElementById("borderWidthVal").textContent = `${stampState.borderWidth}px`;
+      renderStamp();
+    });
+    document.getElementById("fontSizeRange").addEventListener("input", (e) => {
+      stampState.fontScale = Number(e.target.value);
+      document.getElementById("fontSizeVal").textContent = `${stampState.fontScale}%`;
+      renderStamp();
+    });
+    document.getElementById("textureRange").addEventListener("input", (e) => {
+      stampState.texture = Number(e.target.value);
+      const v = stampState.texture;
+      document.getElementById("textureVal").textContent = v === 0 ? "없음" : v < 40 ? "약하게" : v < 75 ? "보통" : "강하게";
+      renderStamp();
+    });
+
+    // ==================== 투명 여백 자동 자르기 유틸 ====================
+    function trimTransparentCanvas(sourceCanvas, padding = 12) {
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+      const ctx = sourceCanvas.getContext("2d");
+      const imgData = ctx.getImageData(0, 0, w, h).data;
+
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      let hasPixel = false;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const alpha = imgData[(y * w + x) * 4 + 3];
+          if (alpha > 8) {
+            hasPixel = true;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (!hasPixel) return sourceCanvas;
+
+      minX = Math.max(0, minX - padding);
+      minY = Math.max(0, minY - padding);
+      maxX = Math.min(w - 1, maxX + padding);
+      maxY = Math.min(h - 1, maxY + padding);
+
+      const trimW = maxX - minX + 1;
+      const trimH = maxY - minY + 1;
+      const out = document.createElement("canvas");
+      out.width = trimW;
+      out.height = trimH;
+      out.getContext("2d").drawImage(sourceCanvas, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
+      return out;
+    }
+
+    function downloadCanvasPNG(canvas, filename) {
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast(`✅ ${filename} 저장이 완료되었습니다.`);
+    }
+
+    async function copyCanvasToClipboard(canvas) {
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        showToast("📋 클립보드에 복사되었습니다. 문서에 붙여넣기(Ctrl+V) 하세요!");
+      } catch (err) {
+        showToast("⚠️ 현재 브라우저에서는 복사 대신 [투명 PNG 저장]을 이용해 주세요.");
+      }
+    }
+
+    document.getElementById("downloadStampBtn").addEventListener("click", () => {
+      const chars = getStampCharacters().join("");
+      const trimmed = trimTransparentCanvas(stampCanvas, 8);
+      downloadCanvasPNG(trimmed, `도장_${chars}.png`);
+    });
+    document.getElementById("copyStampBtn").addEventListener("click", () => {
+      const trimmed = trimTransparentCanvas(stampCanvas, 8);
+      copyCanvasToClipboard(trimmed);
+    });
+
+    // ==================== 2. 서명(싸인) 생성기 로직 ====================
+    let currentSignMode = "draw"; // 'draw' | 'text' | 'upload'
+
+    // (A) 직접 그리기 패드 (속도 감응 필압 + 되돌리기 스택)
+    const drawCanvas = document.getElementById("signDrawCanvas");
+    const drawCtx = drawCanvas.getContext("2d");
+    let strokes = [];
+    let currentStroke = null;
+    let isDrawing = false;
+    let penBaseWidth = 4.5;
+    let penColor = "#111827";
+
+    function getCanvasPoint(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height),
+        time: Date.now()
+      };
+    }
+
+    function redrawAllStrokes() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      const all = currentStroke ? [...strokes, currentStroke] : strokes;
+      all.forEach(stroke => {
+        if (stroke.points.length === 0) return;
+        drawCtx.lineCap = "round";
+        drawCtx.lineJoin = "round";
+        drawCtx.strokeStyle = stroke.color;
+        drawCtx.fillStyle = stroke.color;
+
+        if (stroke.points.length === 1) {
+          const p = stroke.points[0];
+          drawCtx.beginPath();
+          drawCtx.arc(p.x, p.y, stroke.baseWidth / 2, 0, Math.PI * 2);
+          drawCtx.fill();
+          return;
+        }
+
+        for (let i = 1; i < stroke.points.length; i++) {
+          const p0 = stroke.points[i - 1];
+          const p1 = stroke.points[i];
+          const dist = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+          const dt = Math.max(1, p1.time - p0.time);
+          const velocity = dist / dt;
+          // 빠르게 그을수록 얇아지는 만년필 필압 계산
+          const factor = Math.max(0.45, Math.min(1.25, 1.15 - velocity * 0.22));
+          drawCtx.lineWidth = stroke.baseWidth * factor;
+          drawCtx.beginPath();
+          drawCtx.moveTo(p0.x, p0.y);
+          drawCtx.lineTo(p1.x, p1.y);
+          drawCtx.stroke();
+        }
+      });
+    }
+
+    function startDraw(e) {
+      if (currentSignMode !== "draw") return;
+      e.preventDefault();
+      isDrawing = true;
+      const pt = getCanvasPoint(e, drawCanvas);
+      currentStroke = { color: penColor, baseWidth: penBaseWidth, points: [pt] };
+      redrawAllStrokes();
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing || currentSignMode !== "draw") return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e, drawCanvas);
+      currentStroke.points.push(pt);
+      redrawAllStrokes();
+    }
+
+    function endDraw() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (currentStroke && currentStroke.points.length > 0) {
+        strokes.push(currentStroke);
+      }
+      currentStroke = null;
+      redrawAllStrokes();
+    }
+
+    drawCanvas.addEventListener("mousedown", startDraw);
+    drawCanvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    drawCanvas.addEventListener("touchstart", startDraw, { passive: false });
+    drawCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", endDraw);
+
+    document.getElementById("undoSignBtn").addEventListener("click", () => {
+      strokes.pop();
+      redrawAllStrokes();
+    });
+    document.getElementById("clearSignBtn").addEventListener("click", () => {
+      strokes = [];
+      currentStroke = null;
+      redrawAllStrokes();
+    });
+    document.getElementById("penWidthRange").addEventListener("input", (e) => {
+      penBaseWidth = Number(e.target.value);
+      document.getElementById("penWidthVal").textContent = `${penBaseWidth}px`;
+    });
+    document.querySelectorAll("#drawColorRow .swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll("#drawColorRow .swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        penColor = sw.dataset.color;
+      });
+    });
+
+    // (B) 필기체 자동 변환 서명
+    const autoCanvas = document.getElementById("signAutoCanvas");
+    const autoCtx = autoCanvas.getContext("2d");
+    const signFontGrid = document.getElementById("signFontGrid");
+    const SIGN_FONTS = [
+      { id: "East Sea Dokdo", label: "동해독도체 (유려한필기)" },
+      { id: "Nanum Brush Script", label: "나눔손글씨 붓" },
+      { id: "Nanum Pen Script", label: "나눔손글씨 펜" },
+      { id: "Dokdo", label: "독도체 (개성있는사인)" },
+      { id: "Gowun Batang", label: "고운바탕 (정자체서명)" },
+      { id: "Nanum Myeongjo", label: "나눔명조 (단정한서명)" }
+    ];
+
+    const textSignState = {
+      text: "홍길동",
+      font: "East Sea Dokdo",
+      slant: -8,
+      underline: true,
+      color: "#111827"
+    };
+
+    SIGN_FONTS.forEach((f, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "font-item blue" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="font-sample" style="font-family:'${f.id}', cursive;">홍길동</span><span class="font-name">${f.label}</span>`;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#signFontGrid .font-item").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+        textSignState.font = f.id;
+        renderTextSign();
+      });
+      signFontGrid.appendChild(btn);
+    });
+
+    function renderTextSign() {
+      const W = autoCanvas.width;
+      const H = autoCanvas.height;
+      autoCtx.clearRect(0, 0, W, H);
+      const txt = (textSignState.text || "").trim() || "홍길동";
+
+      autoCtx.save();
+      autoCtx.translate(W / 2, H / 2 - (textSignState.underline ? 10 : 0));
+      // 기울기(Shear) 변환 적용
+      const shear = Math.tan((textSignState.slant * Math.PI) / 180);
+      autoCtx.transform(1, 0, shear, 1, 0, 0);
+
+      const fontSize = txt.length <= 4 ? 115 : Math.max(64, Math.floor(440 / txt.length));
+      autoCtx.font = `400 ${fontSize}px '${textSignState.font}', cursive`;
+      autoCtx.fillStyle = textSignState.color;
+      autoCtx.textAlign = "center";
+      autoCtx.textBaseline = "middle";
+      autoCtx.fillText(txt, 0, 0);
+
+      if (textSignState.underline) {
+        const metrics = autoCtx.measureText(txt);
+        const lineW = Math.min(W - 80, metrics.width * 1.05);
+        const yOff = fontSize * 0.44;
+        autoCtx.strokeStyle = textSignState.color;
+        autoCtx.lineWidth = 4;
+        autoCtx.lineCap = "round";
+        autoCtx.beginPath();
+        autoCtx.moveTo(-lineW / 2, yOff);
+        autoCtx.quadraticCurveTo(0, yOff - 8, lineW / 2, yOff - 2);
+        autoCtx.stroke();
+      }
+      autoCtx.restore();
+    }
+
+    document.getElementById("signTextInput").addEventListener("input", (e) => {
+      textSignState.text = e.target.value;
+      renderTextSign();
+    });
+    document.getElementById("slantRange").addEventListener("input", (e) => {
+      textSignState.slant = Number(e.target.value);
+      document.getElementById("slantVal").textContent = `${textSignState.slant}°`;
+      renderTextSign();
+    });
+    document.getElementById("signUnderlineCheckbox").addEventListener("change", (e) => {
+      textSignState.underline = e.target.checked;
+      renderTextSign();
+    });
+    document.querySelectorAll("#textSignColorRow .swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll("#textSignColorRow .swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        textSignState.color = sw.dataset.color;
+        renderTextSign();
+      });
+    });
+
+    // (C) 내 서명 사진 업로드 & 배경 자동 투명화
+    const uploadCanvas = document.getElementById("signUploadCanvas");
+    const uploadCtx = uploadCanvas.getContext("2d");
+    let uploadedImageObj = null;
+    let bgThreshold = 190;
+    let uploadTintColor = "original";
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      return {
+        r: parseInt(clean.substring(0, 2), 16),
+        g: parseInt(clean.substring(2, 4), 16),
+        b: parseInt(clean.substring(4, 6), 16)
+      };
+    }
+
+    function renderUploadedSign() {
+      const W = uploadCanvas.width;
+      const H = uploadCanvas.height;
+      uploadCtx.clearRect(0, 0, W, H);
+
+      if (!uploadedImageObj) {
+        uploadCtx.fillStyle = "#64748b";
+        uploadCtx.font = "600 18px sans-serif";
+        uploadCtx.textAlign = "center";
+        uploadCtx.textBaseline = "middle";
+        uploadCtx.fillText("우측(하단)에서 서명 사진을 선택해 주세요", W / 2, H / 2);
+        return;
+      }
+
+      const scale = Math.min((W - 40) / uploadedImageObj.width, (H - 40) / uploadedImageObj.height);
+      const dw = uploadedImageObj.width * scale;
+      const dh = uploadedImageObj.height * scale;
+      const dx = (W - dw) / 2;
+      const dy = (H - dh) / 2;
+
+      uploadCtx.drawImage(uploadedImageObj, dx, dy, dw, dh);
+      const imgData = uploadCtx.getImageData(0, 0, W, H);
+      const data = imgData.data;
+      const tint = uploadTintColor !== "original" ? hexToRgb(uploadTintColor) : null;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+        if (a === 0) continue;
+
+        // 밝기(휘도) 계산
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum >= bgThreshold) {
+          // 밝은 종이 배경은 완전 투명 처리
+          data[i + 3] = 0;
+        } else {
+          // 경계선 안티앨리어싱 부드럽게 알파 보정
+          const edgeAlpha = Math.min(255, Math.round(((bgThreshold - lum) / 45) * 255));
+          data[i + 3] = Math.min(a, edgeAlpha);
+          if (tint) {
+            data[i] = tint.r;
+            data[i + 1] = tint.g;
+            data[i + 2] = tint.b;
+          }
+        }
+      }
+      uploadCtx.putImageData(imgData, 0, 0);
+    }
+
+    const uploadDropZone = document.getElementById("uploadDropZone");
+    const signFileInput = document.getElementById("signFileInput");
+    uploadDropZone.addEventListener("click", () => signFileInput.click());
+    signFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImageObj = img;
+          renderUploadedSign();
+          showToast("✅ 서명 배경이 자동으로 투명화되었습니다!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("thresholdRange").addEventListener("input", (e) => {
+      bgThreshold = Number(e.target.value);
+      document.getElementById("thresholdVal").textContent = bgThreshold;
+      renderUploadedSign();
+    });
+    document.querySelectorAll("#uploadColorRow .swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll("#uploadColorRow .swatch").forEach(s => s.classList.remove("active"));
+        sw.classList.add("active");
+        uploadTintColor = sw.dataset.color;
+        renderUploadedSign();
+      });
+    });
+
+    // 서명 모드 전환 (직접 그리기 / 필기체 변환 / 내 서명 넣기)
+    document.querySelectorAll("#signModeGroup .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#signModeGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSignMode = btn.dataset.mode;
+
+        document.getElementById("signControls-draw").style.display = currentSignMode === "draw" ? "block" : "none";
+        document.getElementById("signControls-text").style.display = currentSignMode === "text" ? "block" : "none";
+        document.getElementById("signControls-upload").style.display = currentSignMode === "upload" ? "block" : "none";
+
+        drawCanvas.style.display = currentSignMode === "draw" ? "block" : "none";
+        autoCanvas.style.display = currentSignMode === "text" ? "block" : "none";
+        uploadCanvas.style.display = currentSignMode === "upload" ? "block" : "none";
+        document.getElementById("drawToolbar").style.display = currentSignMode === "draw" ? "flex" : "none";
+
+        const badge = document.getElementById("signStageBadge");
+        if (currentSignMode === "draw") {
+          badge.textContent = "여기에 직접 서명하세요";
+        } else if (currentSignMode === "text") {
+          badge.textContent = "필기체 자동 서명 미리보기";
+          renderTextSign();
+        } else {
+          badge.textContent = "배경 제거된 서명 미리보기";
+          renderUploadedSign();
+        }
+      });
+    });
+
+    function getActiveSignCanvas() {
+      if (currentSignMode === "draw") return drawCanvas;
+      if (currentSignMode === "text") return autoCanvas;
+      return uploadCanvas;
+    }
+
+    document.getElementById("downloadSignBtn").addEventListener("click", () => {
+      const target = getActiveSignCanvas();
+      const trimmed = trimTransparentCanvas(target, 12);
+      downloadCanvasPNG(trimmed, `디지털서명_${Date.now().toString().slice(-4)}.png`);
+    });
+
+    document.getElementById("copySignBtn").addEventListener("click", () => {
+      const target = getActiveSignCanvas();
+      const trimmed = trimTransparentCanvas(target, 12);
+      copyCanvasToClipboard(trimmed);
+    });
+
+    // ==================== 상단 메인 탭 전환 ====================
+    document.querySelectorAll(".main-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        const targetTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById(`panel-${targetTab}`).classList.add("active");
+      });
+    });
+
+    // 웹폰트 로딩 완료 후 초기 렌더링
+    document.fonts.ready.then(() => {
+      renderStamp();
+      renderTextSign();
+    });
+    renderStamp();
+  </script>
 </body>
 </html>
