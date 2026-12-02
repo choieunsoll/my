@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="최은솔">
+<title>최은솔 | 개인 홈페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef1;--card:#fbfcfc;--ink:#14232e;--mute:#566772;--line:#c9d3d9;--acc:#1f7a6b;--acc-soft:#d3ebe6;--amb:#b97a10;--amb-soft:#f6e6c6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--card:#17262f;--ink:#e6eef2;--mute:#9fb2bd;--line:#2c4150;--acc:#5cc4b0;--acc-soft:#1d4a44;--amb:#e5b256;--amb-soft:#4a3a17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a21;--card:#17262f;--ink:#e6eef2;--mute:#9fb2bd;--line:#2c4150;--acc:#5cc4b0;--acc-soft:#1d4a44;--amb:#e5b256;--amb-soft:#4a3a17;color-scheme:dark}
+*{box-sizing:border-box}
+button,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
+h1,h2,h3{font-family:"Noto Serif KR",Georgia,"Batang",serif;margin:0;line-height:1.3}
+h2{font-size:1.4rem;margin-bottom:16px}
+section{margin-top:56px}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.catalog{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:36px 32px 52px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px);background-position:0 70px;box-shadow:0 1px 0 var(--line)}
+.catalog::before{content:"";position:absolute;bottom:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.callno{font-size:.9rem;color:var(--mute);margin:0 0 14px;display:flex;gap:18px;flex-wrap:wrap}
+.catalog h1{font-size:clamp(2.4rem,8vw,3.8rem);letter-spacing:.04em;margin-bottom:10px}
+.catalog p.intro{margin:0;font-size:1.1rem;max-width:34em;background:var(--card);padding:2px 0}
+.tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tag{padding:4px 14px;border-radius:99px;font-size:.9rem;font-weight:500;background:var(--acc-soft);color:var(--ink)}
+.tag.m{background:var(--amb-soft)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.box.film{border-top:4px solid var(--amb)}
+.box.lib{border-top:4px solid var(--acc)}
+.box h3{font-size:1.1rem;margin-bottom:10px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:2px 0}
+.soon{color:var(--mute);font-size:.92rem;margin:10px 0 0}
+.box ul.subj{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.subj li{padding:2px 12px;border:1px solid var(--line);border-radius:99px;font-size:.92rem;margin:0}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.stat b{display:block;font-size:.9rem;color:var(--mute);font-weight:500}
+.stat span{font-family:"Noto Serif KR",serif;font-size:1.15rem;font-weight:700}
+.study{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.cal,.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead strong{font-family:"Noto Serif KR",serif;font-size:1.1rem}
+button{font:inherit}
+.calhead button,.ghost{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.calhead button:hover,.ghost:hover{background:var(--acc-soft)}
+.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.week div{text-align:center;font-size:.8rem;color:var(--mute)}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:.9rem;cursor:pointer;padding:0}
+.day.empty{border:0;background:none;cursor:default}
+.day.done{background:var(--acc);border-color:var(--acc);color:#fff}
+.day.today{outline:2px solid var(--amb);outline-offset:-2px;font-weight:700}
+.day.sel{box-shadow:0 0 0 3px var(--ink)}
+.legend{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.82rem;color:var(--mute);flex-wrap:wrap}
+.legend i{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block}
+.legend i.d{background:var(--acc);border-color:var(--acc)}
+.legend i.t{border:2px solid var(--amb)}
+.panel h3{font-size:1.05rem;margin-bottom:10px}
+.log{list-style:none;margin:0 0 12px;padding:0}
+.log li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border-bottom:0}
+.log .s{flex:none;padding:0 10px;border-radius:99px;background:var(--acc-soft);font-size:.85rem;font-weight:500;margin-top:2px}
+.log .t{flex:1;word-break:break-word}
+.log .x{flex:none;border:0;background:none;color:var(--mute);cursor:pointer;min-width:36px;min-height:36px;font-size:1rem}
+.empty-msg{color:var(--mute);margin:0 0 12px}
+.add{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+.add select,.add input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px 10px;font:inherit}
+.add button{min-height:44px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.note{margin:12px 0 0;font-size:.82rem;color:var(--mute)}
+
+.contact{background:var(--ink);color:var(--bg);border-radius:6px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.contact h2{margin:0 0 4px;color:var(--bg)}
+.contact p{margin:0;opacity:.85}
+.contact a{color:var(--ink);background:var(--bg);padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:700;word-break:break-all}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:32px}
+@media (max-width:720px){.study{grid-template-columns:1fr}.catalog{padding:28px 20px 48px}.stat span{font-size:.95rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="catalog">
+  <p class="callno"><span>문헌정보교육과</span><span>24학번</span><span>예비교사</span></p>
+  <h1>최은솔</h1>
+  <p class="intro">안녕하세요 문헌정보교육과 24학번 최은솔입니다. 저의 관심사와 활동, 그리고 공부 현황을 공유하고 싶은 예비교사입니다.</p>
+  <div class="tags"><span class="tag m">드라마 &amp; 영화</span><span class="tag">도서관</span></div>
+</header>
+
+<section aria-labelledby="h-act">
+  <h2 id="h-act">주요 활동</h2>
+  <div class="grid">
+    <article class="box film">
+      <h3>드라마 &amp; 영화</h3>
+      <ul><li>명장면 및 명대사</li><li>소개 및 후기</li></ul>
+      <p class="soon">기록을 차근차근 채워 가는 중이에요.</p>
+    </article>
+    <article class="box lib">
+      <h3>문헌정보교육과 공부 현황 공유</h3>
+      <ul class="subj" id="subjList"></ul>
+      <p class="soon">아래 달력에서 공부한 날을 확인하고, 날짜를 누르면 그날의 공부 내용을 볼 수 있어요.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="h-study">
+  <h2 id="h-study">공부 현황</h2>
+  <div class="stats">
+    <div class="stat"><b>오늘</b><span id="sDay"></span></div>
+    <div class="stat"><b>이번 주</b><span id="sWeek"></span></div>
+    <div class="stat"><b>이번 달</b><span id="sMonth"></span></div>
+  </div>
+  <div class="study">
+    <div class="cal">
+      <div class="calhead">
+        <button id="prev" aria-label="이전 달">&lt;</button>
+        <strong id="ym"></strong>
+        <button id="next" aria-label="다음 달">&gt;</button>
+      </div>
+      <div class="week"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+      <div class="days" id="days"></div>
+      <div class="legend"><i class="d"></i>공부한 날<i class="t" style="margin-left:10px"></i>오늘</div>
+    </div>
+    <div class="panel">
+      <h3 id="selTitle"></h3>
+      <div id="log"></div>
+      <div class="add">
+        <select id="subjSel" aria-label="과목"></select>
+        <input id="what" type="text" maxlength="80" placeholder="어떤 공부를 했나요?" aria-label="공부 내용">
+        <button id="addBtn">기록 추가</button>
+      </div>
+      <button class="ghost" id="goToday" style="margin-top:12px">오늘로 이동</button>
+      <p class="note">기록은 이 브라우저에만 저장돼요.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-con">
+  <div class="contact">
+    <div><h2 id="h-con">연락처</h2><p>궁금한 점이 있다면 메일로 편하게 연락 주세요.</p></div>
+    <a href="mailto:choi_es749@naver.com">choi_es749@naver.com</a>
+  </div>
+</section>
+<footer>© 2026 최은솔</footer>
+</main>
+
+<script>
+(function(){
+var SUBJ=["독서교육","목록","분류","정보검색","정보매체와교수법","디지털도서관","학교도서관경영","정보서비스"];
+var KEY="eunsol-study-v2",data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){data={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function ds(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function has(k){return !!(data[k]&&data[k].length)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+var now=new Date(),todayKey=ds(now),sel=todayKey,view=new Date(now.getFullYear(),now.getMonth(),1);
+var $=function(i){return document.getElementById(i)};
+
+$("subjList").innerHTML=SUBJ.map(function(s){return "<li>"+s+"</li>"}).join("");
+$("subjSel").innerHTML=SUBJ.map(function(s,i){return '<option value="'+i+'">'+s+"</option>"}).join("");
+
+function stats(){
+  $("sDay").textContent=has(todayKey)?"공부했어요":"아직 기록이 없어요";
+  var ws=new Date(now);ws.setDate(now.getDate()-now.getDay());var w=0;
+  for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(ws.getDate()+i);if(has(ds(d)))w++}
+  $("sWeek").textContent=w+"일 공부";
+  var dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),m=0;
+  for(var j=1;j<=dim;j++){if(has(ds(new Date(now.getFullYear(),now.getMonth(),j))))m++}
+  $("sMonth").textContent=m+"일 공부";
+}
+function cal(){
+  $("ym").textContent=view.getFullYear()+"년 "+(view.getMonth()+1)+"월";
+  var first=new Date(view.getFullYear(),view.getMonth(),1).getDay();
+  var dim=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),h="";
+  for(var i=0;i<first;i++)h+='<div class="day empty"></div>';
+  for(var d=1;d<=dim;d++){
+    var k=ds(new Date(view.getFullYear(),view.getMonth(),d));
+    h+='<button class="day'+(has(k)?" done":"")+(k===todayKey?" today":"")+(k===sel?" sel":"")+'" data-k="'+k+'" aria-label="'+(view.getMonth()+1)+"월 "+d+"일"+(has(k)?", 공부함":"")+'">'+d+"</button>";
+  }
+  $("days").innerHTML=h;
+}
+function panel(){
+  var p=sel.split("-"),a=data[sel]||[];
+  $("selTitle").textContent=+p[1]+"월 "+(+p[2])+"일"+(sel===todayKey?" (오늘)":"");
+  $("log").innerHTML=a.length?'<ul class="log">'+a.map(function(e,i){
+    return '<li><span class="s">'+SUBJ[e.s]+'</span><span class="t">'+esc(e.t||"")+'</span><button class="x" data-i="'+i+'" aria-label="기록 삭제">✕</button></li>';
+  }).join("")+"</ul>":'<p class="empty-msg">이 날은 아직 기록이 없어요.</p>';
+}
+function all(){stats();cal();panel()}
+$("days").addEventListener("click",function(e){var b=e.target.closest(".day[data-k]");if(b){sel=b.dataset.k;cal();panel()}});
+$("log").addEventListener("click",function(e){
+  var b=e.target.closest(".x");if(!b)return;
+  data[sel].splice(+b.dataset.i,1);if(!data[sel].length)delete data[sel];
+  save();all();
+});
+function add(){
+  var t=$("what").value.trim(),a=(data[sel]||[]).slice();
+  a.push({s:+$("subjSel").value,t:t});data[sel]=a;
+  $("what").value="";save();all();
+}
+$("addBtn").onclick=add;
+$("what").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();add()}});
+$("prev").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()};
+$("next").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
+$("goToday").onclick=function(){sel=todayKey;view=new Date(now.getFullYear(),now.getMonth(),1);all()};
+all();
+})();
+</script>
+</body>
+</html>
