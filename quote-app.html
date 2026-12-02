@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마음에 딱 맞는 한 문장</title>
+<style>
+:root{--bg:#fdf8f1;--card:#fff;--ink:#2b2a33;--sub:#6d6a78;--line:#e8e1d6;--accent:#f4a62a;--tint:#fff1d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161c;--card:#232230;--ink:#f1eff7;--sub:#a9a5b8;--line:#37354a;--tint:#2f2a1c}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:8px 0 4px;text-align:center}
+.lead{text-align:center;color:var(--sub);margin:0 0 20px}
+.emos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.emos{grid-template-columns:repeat(4,1fr)}}
+button{font:inherit;color:inherit;cursor:pointer}
+.emo{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;transition:transform .12s,border-color .12s}
+.emo span.e{font-size:1.9rem}
+.emo small{font-weight:400;color:var(--sub);font-size:.75rem}
+.emo:hover{transform:translateY(-2px)}
+.emo[aria-pressed="true"]{border-color:var(--accent);background:var(--tint)}
+.card{margin-top:20px;background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:28px 22px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.card .q{font-size:1.3rem;font-weight:700;line-height:1.7;word-break:keep-all;margin:0}
+.card .s{color:var(--sub);margin:0}
+.card .hint{color:var(--sub);margin:0}
+.btn{border:0;background:var(--accent);color:#2b2a33;font-weight:700;border-radius:999px;padding:12px 22px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.panel{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.panel[hidden]{display:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:.9rem}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#2b2a33;font-weight:700}
+.form{display:grid;gap:8px;margin-bottom:14px}
+input,textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;width:100%}
+textarea{resize:vertical;min-height:64px}
+.cnt{color:var(--sub);font-size:.9rem;margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto}
+li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+li .t{font-size:.95rem;word-break:keep-all}
+li .t em{display:block;color:var(--sub);font-style:normal;font-size:.85rem}
+.del{flex:none;border:2px solid var(--line);background:transparent;border-radius:10px;padding:4px 10px;font-size:.85rem}
+.msg{min-height:1.4em;color:var(--sub);font-size:.9rem;margin:4px 0 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>💌 마음에 딱 맞는 한 문장</h1>
+  <p class="lead">지금 내 기분을 눌러 봐. 힘이 되는 말을 건네줄게.</p>
+  <div class="emos" id="emos" role="group" aria-label="감정 선택"></div>
+  <section class="card" id="card" aria-live="polite">
+    <p class="hint">위에서 지금 느끼는 감정을 골라 봐 ☝️</p>
+  </section>
+  <div class="row">
+    <button class="btn" id="more" disabled>다른 명언 보기</button>
+    <button class="btn ghost" id="toggle">명언 목록 관리</button>
+  </div>
+
+  <section class="panel" id="panel" hidden>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="form">
+      <textarea id="nq" placeholder="추가할 명언을 입력해 줘" maxlength="200"></textarea>
+      <input id="ns" placeholder="말한 사람 (비우면 작자 미상)" maxlength="30">
+      <button class="btn" id="add">이 감정에 명언 추가</button>
+      <p class="msg" id="msg"></p>
+    </div>
+    <p class="cnt" id="cnt"></p>
+    <ul id="list"></ul>
+    <div class="row"><button class="btn ghost" id="reset">기본 명언으로 되돌리기</button></div>
+  </section>
+</main>
+
+<script>
+const EMOS=[
+ {k:"joy",e:"😊",n:"기쁘고 행복함",c:"#f4a62a"},
+ {k:"sad",e:"😢",n:"슬프고 우울함",c:"#5b9bd5"},
+ {k:"tired",e:"😮‍💨",n:"지치고 번아웃",c:"#8e7cc3"},
+ {k:"anx",e:"😰",n:"불안하고 스트레스",c:"#4cae8a"}
+];
+const D={
+joy:[
+"행복은 습관이다. 그것을 몸에 지니라.|엘버트 허버드",
+"웃음은 태양과 같아서 사람 얼굴에서 겨울을 쫓아낸다.|빅토르 위고",
+"기쁨은 나누면 배가 되고, 슬픔은 나누면 반이 된다.|속담",
+"행복은 목적지가 아니라 여행하는 방식이다.|마거릿 리 런벡",
+"웃지 않고 보낸 하루는 낭비한 하루이다.|샹포르",
+"행복의 한 문이 닫히면 다른 문이 열린다.|헬렌 켈러",
+"지금 이 순간을 붙잡아라.|호라티우스",
+"인생의 가장 큰 기쁨은 남들이 못 한다고 한 일을 해내는 것이다.|월터 배젓",
+"웃으면 복이 온다.|속담",
+"대부분의 사람은 마음먹은 만큼 행복하다.|에이브러햄 링컨",
+"자신 있게 꿈을 향해 나아가고, 상상한 대로 살려고 노력하라.|헨리 데이비드 소로",
+"아는 사람은 좋아하는 사람만 못하고, 좋아하는 사람은 즐기는 사람만 못하다.|공자",
+"촛불 하나로 다른 촛불을 밝혀도 불빛은 줄지 않듯, 행복도 나눈다고 줄지 않는다.|부처",
+"어제는 역사, 내일은 미스터리, 오늘은 선물이다.|빌 킨",
+"웃음은 최고의 명약이다.|속담",
+"즐거운 마음은 얼굴을 빛나게 한다.|잠언",
+"인생은 자전거를 타는 것과 같다. 균형을 잡으려면 계속 움직여야 한다.|알베르트 아인슈타인",
+"행복은 스스로 만족하는 사람의 것이다.|아리스토텔레스",
+"작은 기쁨이 모여 큰 행복이 된다.|작자 미상",
+"감사하는 마음은 행복의 문을 여는 열쇠이다.|작자 미상"],
+sad:[
+"비 온 뒤에 땅이 굳는다.|속담",
+"쥐구멍에도 볕 들 날 있다.|속담",
+"가장 어두운 밤도 끝나고 해는 뜬다.|빅토르 위고",
+"울고 나면 마음이 한결 가벼워진다.|작자 미상",
+"이 또한 지나가리라.|솔로몬",
+"세상은 고통으로 가득하지만, 그것을 이겨 내는 일로도 가득하다.|헬렌 켈러",
+"겨울이 오면 봄이 멀지 않으리.|퍼시 셸리",
+"어둠 속에서만 별을 볼 수 있다.|마틴 루터 킹",
+"가장 큰 영광은 넘어지지 않는 것이 아니라 넘어질 때마다 일어서는 데 있다.|올리버 골드스미스",
+"상처는 빛이 당신 안으로 들어오는 곳이다.|루미",
+"마음껏 슬퍼해도 괜찮아. 그 뒤에는 더 단단해진 네가 있어.|작자 미상",
+"시간이 약이다.|속담",
+"힘들 때 도움을 청하는 것도 용기다.|작자 미상",
+"밤이 깊을수록 새벽은 가깝다.|속담",
+"나를 죽이지 못하는 것은 나를 더 강하게 만든다.|프리드리히 니체",
+"낙심하지 말라. 포기하지 않으면 때가 되어 거두리라.|갈라디아서",
+"구름 뒤에는 언제나 해가 있다.|작자 미상",
+"너는 네가 믿는 것보다 용감하고, 보기보다 강하고, 생각보다 똑똑해.|곰돌이 푸 (A. A. 밀른)",
+"모든 걸 잃은 것 같아도 내일이라는 새 하루가 남아 있다.|작자 미상",
+"실패는 성공의 어머니다.|속담"],
+tired:[
+"휴식은 게으름이 아니다.|존 러벅",
+"천 리 길도 한 걸음부터.|노자",
+"천천히 가는 것은 두렵지 않다. 멈춰 서는 것이 두려울 뿐이다.|중국 속담",
+"활시위를 계속 당겨 두면 쓸모없게 된다.|이솝",
+"열심히 사는 것만큼 잘 쉬는 것도 중요하다.|작자 미상",
+"일곱 번 넘어져도 여덟 번째 일어나라.|속담",
+"작은 진전도 분명한 진전이다.|작자 미상",
+"지금 느끼는 피곤은 네가 열심히 달려왔다는 증거다.|작자 미상",
+"천천히 꾸준히 가는 쪽이 결국 경주에서 이긴다.|이솝",
+"나는 천천히 걷는 사람이지만 뒤로 걷지는 않는다.|에이브러햄 링컨",
+"인내는 쓰지만 그 열매는 달다.|속담",
+"오늘 할 수 있는 만큼만 해도 충분하다.|작자 미상",
+"한꺼번에 하려 하지 말고 한 번에 하나씩 해라.|작자 미상",
+"쉼표 없는 악보는 음악이 될 수 없다.|작자 미상",
+"휴식은 멈춤이 아니라 충전이다.|작자 미상",
+"가장 어려운 일은 시작하겠다고 결심하는 것이다.|아멜리아 에어하트",
+"우리의 가장 큰 약점은 포기하는 것이다. 성공하는 가장 확실한 방법은 한 번 더 시도하는 것이다.|토머스 에디슨",
+"마음이 지치면 몸이 먼저 신호를 보낸다. 그 신호를 무시하지 마.|작자 미상",
+"힘들면 잠깐 멈춰도 돼. 네가 가는 방향은 여전히 맞아.|작자 미상",
+"시작이 반이다.|속담"],
+anx:[
+"걱정은 내일의 슬픔을 덜어 주지 않고, 오늘의 힘을 앗아 간다.|코리 텐 붐",
+"두려워하는 일을 하라. 그러면 두려움은 죽는다.|랄프 월도 에머슨",
+"우리가 두려워해야 할 것은 두려움 그 자체뿐이다.|프랭클린 루스벨트",
+"용기란 두려움이 없는 것이 아니라 두려움을 이겨 내는 것이다.|넬슨 만델라",
+"숨을 깊이 들이쉬고 천천히 내쉬어 봐. 지금 이 순간에만 집중해.|작자 미상",
+"내 삶은 끔찍한 불행으로 가득했지만, 그중 대부분은 일어나지 않았다.|미셸 드 몽테뉴",
+"내가 바꿀 수 있는 것과 없는 것을 구분하라.|에픽테토스",
+"바꿀 수 있는 것을 바꿀 용기와, 바꿀 수 없는 것을 받아들일 평온을 주소서.|라인홀드 니부어",
+"한 번에 한 걸음씩, 그걸로 충분해.|작자 미상",
+"시험 점수가 너의 가치를 정하는 것은 아니야.|작자 미상",
+"나는 실패한 것이 아니다. 효과가 없는 방법 만 가지를 찾아냈을 뿐이다.|토머스 에디슨",
+"자신을 믿는 것이 성공의 첫 번째 비결이다.|랄프 월도 에머슨",
+"할 수 있다고 믿든 할 수 없다고 믿든, 믿는 대로 된다.|헨리 포드",
+"잔잔한 바다는 훌륭한 뱃사공을 만들지 못한다.|속담",
+"마음이 복잡할 땐 천천히 숨 쉬고 하나만 생각해 봐.|작자 미상",
+"오늘의 걱정은 잠깐 내려놓아도 괜찮아.|작자 미상",
+"산을 옮기려는 사람은 작은 돌부터 들어낸다.|공자",
+"불안은 네가 중요한 일을 앞두고 있다는 신호일 수 있어.|작자 미상",
+"믿을 수 있는 어른이나 친구에게 털어놓으면 걱정이 한결 가벼워진다.|작자 미상",
+"시작해 보면 생각했던 것보다 덜 무섭다.|작자 미상"]
+};
+const KEY="emotion-quotes-v1";
+const $=id=>document.getElementById(id);
+let uid=0;
+const mk=(t,s)=>({id:"q"+Date.now().toString(36)+(uid++),t,s});
+const defaults=()=>{const o={};for(const k in D)o[k]=D[k].map(x=>{const p=x.split("|");return mk(p[0],p[1])});return o};
+let data;
+try{const raw=localStorage.getItem(KEY);data=raw?JSON.parse(raw):null}catch(e){data=null}
+if(!data||!EMOS.every(e=>Array.isArray(data[e.k])))data=defaults();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+
+let cur=null,last=null,tab="joy",resetArm=false;
+
+function pick(){
+  const arr=data[cur];
+  if(!arr.length)return null;
+  let q;
+  do{q=arr[Math.floor(Math.random()*arr.length)]}while(arr.length>1&&q.id===last);
+  last=q.id;return q;
+}
+function show(){
+  const card=$("card"),e=EMOS.find(x=>x.k===cur);
+  card.style.borderColor=e.c;
+  card.textContent="";
+  const q=pick();
+  if(!q){const p=document.createElement("p");p.className="hint";p.textContent="이 감정에는 아직 명언이 없어요. ‘명언 목록 관리’에서 추가해 보세요!";card.appendChild(p);return}
+  const a=document.createElement("p");a.className="q";a.textContent="“"+q.t+"”";
+  const b=document.createElement("p");b.className="s";b.textContent="— "+q.s;
+  card.append(a,b);
+}
+function renderEmos(){
+  const box=$("emos");box.textContent="";
+  EMOS.forEach(e=>{
+    const b=document.createElement("button");b.className="emo";b.setAttribute("aria-pressed",String(cur===e.k));
+    const i=document.createElement("span");i.className="e";i.textContent=e.e;
+    const n=document.createElement("span");n.textContent=e.n;
+    b.append(i,n);
+    b.onclick=()=>{cur=e.k;last=null;$("more").disabled=false;renderEmos();show()};
+    box.appendChild(b);
+  });
+}
+function renderTabs(){
+  const t=$("tabs");t.textContent="";
+  EMOS.forEach(e=>{
+    const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(tab===e.k));
+    b.textContent=e.e+" "+e.n+" ("+data[e.k].length+")";
+    b.onclick=()=>{tab=e.k;$("msg").textContent="";renderManage()};
+    t.appendChild(b);
+  });
+}
+function renderManage(){
+  renderTabs();
+  const ul=$("list");ul.textContent="";
+  const arr=data[tab];
+  $("cnt").textContent="현재 "+arr.length+"개"+(arr.length<20?" (20개 이상을 권장해요)":"");
+  arr.forEach(q=>{
+    const li=document.createElement("li");
+    const d=document.createElement("div");d.className="t";d.textContent=q.t;
+    const em=document.createElement("em");em.textContent="— "+q.s;d.appendChild(em);
+    const x=document.createElement("button");x.className="del";x.textContent="삭제";x.setAttribute("aria-label","명언 삭제");
+    x.onclick=()=>{data[tab]=data[tab].filter(v=>v.id!==q.id);save();renderManage();if(cur===tab&&last===q.id){last=null;show()}};
+    li.append(d,x);ul.appendChild(li);
+  });
+}
+$("more").onclick=()=>{if(cur)show()};
+$("toggle").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;if(!p.hidden){renderManage();p.scrollIntoView({behavior:"smooth",block:"nearest"})}};
+$("add").onclick=()=>{
+  const t=$("nq").value.trim(),s=$("ns").value.trim()||"작자 미상";
+  if(!t){$("msg").textContent="명언을 입력해 줘요.";return}
+  data[tab].unshift(mk(t,s));save();
+  $("nq").value="";$("ns").value="";$("msg").textContent="추가했어요! ✅";
+  renderManage();
+};
+$("reset").onclick=()=>{
+  if(!resetArm){resetArm=true;$("reset").textContent="정말 되돌릴까요? 한 번 더 누르세요";setTimeout(()=>{resetArm=false;$("reset").textContent="기본 명언으로 되돌리기"},3000);return}
+  data=defaults();save();resetArm=false;$("reset").textContent="기본 명언으로 되돌리기";
+  last=null;renderManage();if(cur)show();
+};
+renderEmos();
+</script>
+</body>
+</html>
