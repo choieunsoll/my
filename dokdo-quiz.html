@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1e6fd9">
+<title>독도의 날 퀴즈</title>
+<style>
+:root{--bg:#eef6ff;--card:#fff;--text:#12304f;--sub:#5b7a99;--pri:#1e6fd9;--pri-t:#fff;--line:#c9dcf2;--ok:#1a9d5a;--okbg:#e2f6ea;--no:#d6453d;--nobg:#fde8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b2c;--card:#172a42;--text:#e8f1fb;--sub:#9db5cf;--pri:#5aa2ff;--pri-t:#08203d;--line:#2c4666;--ok:#4cd08a;--okbg:#14382a;--no:#ff7b72;--nobg:#401f1e}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px}
+main{width:100%;max-width:720px}
+.card{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 6px 24px rgba(30,111,217,.12)}
+h1{margin:0 0 8px;font-size:2rem}
+.sub{color:var(--sub);font-size:1.1rem;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--sub);margin-bottom:10px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.q{font-size:1.5rem;font-weight:800;line-height:1.45;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{font:inherit;font-size:1.2rem;font-weight:600;text-align:left;padding:18px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;min-height:64px;display:flex;gap:12px;align-items:center}
+.opt b{width:34px;height:34px;border-radius:50%;background:var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.opt:active{transform:scale(.98)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg);animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:3.2em;margin:18px 0 6px;font-size:1.15rem;font-weight:700;line-height:1.5}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.btn{font:inherit;font-size:1.2rem;font-weight:800;border:0;border-radius:16px;background:var(--pri);color:var(--pri-t);padding:16px 28px;cursor:pointer;min-height:56px}
+.btn[hidden]{display:none}
+.score{font-size:4rem;font-weight:900;color:var(--pri);margin:10px 0}
+.center{text-align:center}
+.mute{background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--sub)}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.opt,.btn,.mute{min-height:48px}
+@media (min-width:600px){body{align-items:center;padding:32px}main{max-width:860px}.card{padding:44px}h1{font-size:2.6rem}.sub{font-size:1.3rem}.q{font-size:1.9rem}.opts{grid-template-columns:1fr 1fr;gap:16px}.opt{font-size:1.4rem;min-height:84px;padding:20px 24px}.opt b{width:40px;height:40px}.msg{font-size:1.3rem}.btn{font-size:1.4rem;padding:18px 36px}.top{font-size:1.2rem}}
+@media (min-width:1000px){main{max-width:1000px}.q{font-size:2.2rem}.opt{font-size:1.55rem;min-height:92px}}
+@media (max-width:480px){body{padding:12px}.card{padding:18px;border-radius:18px}h1{font-size:1.6rem}.q{font-size:1.25rem}.opt{font-size:1.05rem;padding:14px;min-height:56px}.score{font-size:3rem}}
+@media (orientation:landscape) and (max-height:620px){body{align-items:flex-start;padding:12px}.card{padding:18px}.q{font-size:1.25rem;margin-bottom:12px}.opts{grid-template-columns:1fr 1fr;gap:10px}.opt{min-height:56px;padding:10px 14px;font-size:1.1rem}.msg{min-height:2.6em;margin:10px 0 4px}.bar{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<main><div class="card" id="app"></div></main>
+<script>
+const Q=[
+["독도의 날은 언제일까요?",["10월 25일","3월 1일","8월 15일","10월 3일"],0,"1900년 10월 25일 대한제국이 칙령으로 독도를 우리 영토로 분명히 한 날을 기념해요."],
+["독도는 어느 바다에 있을까요?",["동해","서해","남해","태평양"],0,"독도는 우리나라 동쪽 바다인 동해에 있어요."],
+["독도는 큰 섬 두 개와 작은 바위섬들로 이루어져 있어요. 큰 두 섬의 이름은?",["동도와 서도","남도와 북도","상도와 하도","대도와 소도"],0,"동도와 서도가 독도의 두 큰 섬이에요."],
+["독도는 우리나라 영토의 어느 쪽 끝에 있을까요?",["동쪽 끝","서쪽 끝","남쪽 끝","북쪽 끝"],0,"독도는 우리나라 가장 동쪽 끝에 있는 섬이에요."],
+["독도와 가장 가까운 큰 섬은 어디일까요?",["울릉도","제주도","강화도","거제도"],0,"독도는 울릉도에서 맑은 날 눈으로 볼 수 있을 만큼 가까워요."],
+["조선 시대에 독도를 지키려고 애쓴 인물은 누구일까요?",["안용복","이순신","세종대왕","유관순"],0,"어부 안용복은 독도가 우리 땅임을 당당히 알렸어요."],
+["독도에서 흔히 볼 수 있는 새는 무엇일까요?",["괭이갈매기","펭귄","독수리","앵무새"],0,"독도에는 괭이갈매기가 많이 살아요. 울음소리가 고양이 같아서 이런 이름이 붙었어요."],
+["옛날 독도 바위에서 살았던 바다 동물은?",["강치","북극곰","코끼리","낙타"],0,"강치는 바다사자의 한 종류로, 지금은 독도에서 볼 수 없어요."],
+["독도는 어느 나라의 땅일까요?",["대한민국","일본","중국","러시아"],0,"독도는 역사적으로도, 국제법적으로도 대한민국의 영토예요."],
+["독도의 날에 우리가 할 수 있는 일로 알맞은 것은?",["독도의 소중함을 알고 알리기","독도를 모른 척하기","독도 이야기 피하기","독도를 잊어버리기"],0,"독도를 바르게 알고 이웃에게 알리는 것이 독도 사랑의 시작이에요."]
+];
+const app=document.getElementById("app");
+let items,idx,score,tried,done,muted=false,ac;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function beep(ok){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const seq=ok?[[660,0],[880,.12],[1175,.24]]:[[300,0],[220,.15]];
+seq.forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"sine":"sawtooth";o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+const s=ac.currentTime+t;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.2);o.start(s);o.stop(s+.2)})}catch(e){}}
+function start(){app.innerHTML=`<div class="center"><div style="font-size:4rem">🏝️</div><h1>독도의 날 퀴즈</h1>
+<p class="sub">10월 25일은 독도의 날!<br>독도에 대한 기초 상식 10문제를 풀어 봐요.<br>문제마다 기회는 2번! 두 번 틀리면 정답을 알려 주고 다음 문제로 넘어가요.</p>
+<button class="btn" id="go">퀴즈 시작하기</button></div>`;
+document.getElementById("go").onclick=()=>{ac=ac||null;items=shuffle(Q).map(q=>{const c=q[1][q[2]];const o=shuffle(q[1]);return{t:q[0],o,a:o.indexOf(c),e:q[3]}});idx=0;score=0;show()}}
+function show(){const q=items[idx];tried=0;done=false;
+app.innerHTML=`<div class="top"><span>문제 ${idx+1} / ${items.length}</span><span>점수 ${score}점 <button class="mute" id="mu" aria-label="소리 켜기/끄기">${muted?"🔇":"🔊"}</button></span></div>
+<div class="bar"><i style="width:${idx/items.length*100}%"></i></div>
+<p class="q">${q.t}</p><div class="opts">${q.o.map((t,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b>${t}</button>`).join("")}</div>
+<div class="msg" id="msg"></div><button class="btn" id="nx" hidden>${idx==items.length-1?"결과 보기":"다음 문제"}</button>`;
+document.getElementById("mu").onclick=e=>{muted=!muted;e.target.textContent=muted?"🔇":"🔊"};
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b));
+document.getElementById("nx").onclick=()=>{idx++;idx<items.length?show():end()}}
+function pick(b){if(done)return;const q=items[idx],i=+b.dataset.i,m=document.getElementById("msg");
+if(i===q.a){done=true;if(!tried)score+=10;b.classList.add("ok");beep(true);
+m.className="msg ok";m.textContent="🎉 정답이에요! "+q.e;
+document.querySelectorAll(".opt").forEach(x=>x.disabled=true);document.getElementById("nx").hidden=false}
+else{tried++;b.classList.add("no");b.disabled=true;beep(false);m.className="msg no";if(tried>=2){done=true;document.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add("ok")});m.textContent="😅 두 번 틀렸어요. 정답은 "+q.o[q.a]+"이에요. "+q.e;document.getElementById("nx").hidden=false}else m.textContent="🤔 다시 생각해보세요! (기회가 1번 남았어요)"}}
+function end(){const r=score>=90?"독도 박사예요! 🏆":score>=60?"아주 잘했어요! 👏":"조금만 더 알아볼까요? 💪";
+app.innerHTML=`<div class="center"><h1>퀴즈 끝!</h1><div class="score">${score}점</div><p class="sub">100점 만점 중 ${score}점<br>(첫 번째 선택에서 맞힌 문제 ${score/10}개)</p>
+<p class="q">${r}</p><button class="btn" id="re">다시 도전하기</button></div>`;
+document.getElementById("re").onclick=start;if(score>=60)beep(true)}
+start();
+</script>
+</body>
+</html>
